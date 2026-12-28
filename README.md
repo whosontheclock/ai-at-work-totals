@@ -86,6 +86,21 @@ Plans make the news. What came of them is harder to find. We checked 13 company 
 
 Job data is from December 15, 2026. Company plans were last checked December 21, 2026.
 
+**Straight into Google Sheets.** Paste this into an empty cell, and change the file name for a different table:
+
+```
+=IMPORTDATA("https://raw.githubusercontent.com/whosontheclock/ai-at-work-totals/main/data/by-industry.csv")
+```
+
+**In Python:**
+
+```python
+import pandas as pd
+url = "https://raw.githubusercontent.com/whosontheclock/ai-at-work-totals/main/data/by-industry.csv"
+t = pd.read_csv(url)
+print(t.nlargest(3, "robot_hours")[["industry", "robot_hours"]])
+```
+
 The hour columns add up to 8. `with_ai_hours` is people using AI to help, `ai_hours` is tasks people often hand to AI, and `robot_hours` is tasks a robot has done in a real workplace.
 
 ## <img src="img/search.svg" width="26" alt=""> How the Numbers Are Made
